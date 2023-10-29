@@ -1,72 +1,114 @@
 * Additional tile servers
 
-By default, the osm package only configures free servers which can be accessed
-without an API key. It is possible to configure additional servers. MapTiler and
-ThunderForest offer free tiers for small volume traffic. The api key can be
-specified via the =%k= placeholder, which will be retrieved via
+By default, the osm package configures free servers which can be accessed
+without an API key. It is possible to configure additional servers. MapTiler,
+Stadia and ThunderForest offer free tiers for small volume traffic. The API key
+can be specified via the =%k= placeholder, which will be retrieved via
 =auth-source-search=.
 
 #+begin_src emacs-lisp
-(add-to-list 'osm-server-list
-             '(maptiler-satellite-raw
-               :name "MapTiler Satellite Raw"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/tiles/satellite-mediumres/%z/%x/%y.jpg?key=%k"))
-(add-to-list 'osm-server-list
-             '(maptiler-topographique
-               :name "MapTiler Topographique"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/maps/topographique/256/%z/%x/%y.png?key=%k"))
-(add-to-list 'osm-server-list
-             '(maptiler-topo
-               :name "MapTiler Topo"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/maps/topo/256/%z/%x/%y.png?key=%k"))
-(add-to-list 'osm-server-list
-             '(maptiler-winter
-               :name "MapTiler Winter"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/maps/winter/256/%z/%x/%y.png?key=%k"))
-(add-to-list 'osm-server-list
-             '(maptiler-streets
-               :name "MapTiler Streets"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/maps/streets/256/%z/%x/%y.png?key=%k"))
-(add-to-list 'osm-server-list
-             '(maptiler-outdoor
-               :name "MapTiler Outdoor"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/maps/outdoor/256/%z/%x/%y.png?key=%k"))
-(add-to-list 'osm-server-list
-             '(maptiler-satellite-hybrid
-               :name "MapTiler Satellite Hybrid"
-               :description "(Non-free API)"
-               :max-connections 8
-               :url "https://api.maptiler.com/maps/hybrid/256/%z/%x/%y.jpg?key=%k"))
-(add-to-list 'osm-server-list
-             '(thunderforest-outdoors
-               :name "ThunderForest Outdoors"
-               :description "(Non-free API)"
-               :url "https://%s.tile.thunderforest.com/outdoors/%z/%x/%y.png?apikey=%k"))
-(add-to-list 'osm-server-list
-             '(thunderforest-landscape
-               :name "ThunderForest Landscape"
-               :description "(Non-free API)"
-               :url "https://%s.tile.thunderforest.com/landscape/%z/%x/%y.png?apikey=%k"))
-(add-to-list 'osm-server-list
-             '(thunderforest-cycle
-               :name "ThunderForest Cycle"
-               :description "(Non-free API)"
-               :url "https://%s.tile.thunderforest.com/cycle/%z/%x/%y.png?apikey=%k"))
-(add-to-list 'osm-server-list
-             '(thunderforest-transport
-               :name "ThunderForest Transport"
-               :description "(Non-free API)"
-               :url "https://%s.tile.thunderforest.com/transport/%z/%x/%y.png?apikey=%k"))
+(osm-add-server 'stadia-smooth-bright
+  :name "Stadia Smooth Bright"
+  :description "(API key required)"
+  :max-connections 16
+  :group "Stadia"
+  :url "https://tiles-eu.stadiamaps.com/tiles/alidade_smooth/%z/%x/%y.png?api_key=%k")
+(osm-add-server 'stadia-smooth-dark
+  :name "Stadia Smooth Dark"
+  :description "(API key required)"
+  :max-connections 16
+  :group "Stadia"
+  :url "https://tiles-eu.stadiamaps.com/tiles/alidade_smooth_dark/%z/%x/%y.png?api_key=%k")
+(osm-add-server 'stamen-toner
+  :name "Stamen Toner"
+  :description "(API key required)"
+  :max-connections 16
+  :group "Stamen"
+  :url "https://tiles-eu.stadiamaps.com/tiles/stamen_toner/%z/%x/%y.png?api_key=%k")
+(osm-add-server 'stamen-terrain
+  :name "Stamen Terrain"
+  :description "(API key required)"
+  :max-connections 16
+  :group "Stamen"
+  :url "https://tiles-eu.stadiamaps.com/tiles/stamen_terrain/%z/%x/%y.png?api_key=%k")
+(osm-add-server 'stamen-watercolor
+  :name "Stamen Watercolor"
+  :description "(API key required)"
+  :max-connections 16
+  :group "Stamen"
+  :url "https://tiles-eu.stadiamaps.com/tiles/stamen_watercolor/%z/%x/%y.jpg?api_key=%k")
+(osm-add-server 'maptiler-satellite-raw
+  :name "MapTiler Satellite Raw"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/tiles/satellite-mediumres/%z/%x/%y.jpg?key=%k")
+(osm-add-server 'maptiler-topographique
+  :name "MapTiler Topographique"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/topographique/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-topo
+  :name "MapTiler Topo"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/topo/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-dataviz
+  :name "MapTiler Dataviz"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/dataviz/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-bright
+  :name "MapTiler Bright"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/bright/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-winter
+  :name "MapTiler Winter"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/winter/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-streets
+  :name "MapTiler Streets"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/streets/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-outdoor
+  :name "MapTiler Outdoor"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/outdoor/256/%z/%x/%y.png?key=%k")
+(osm-add-server 'maptiler-satellite-hybrid
+  :name "MapTiler Satellite Hybrid"
+  :description "(API key required)"
+  :max-connections 16
+  :group "MapTiler"
+  :url "https://api.maptiler.com/maps/hybrid/256/%z/%x/%y.jpg?key=%k")
+(osm-add-server 'thunderforest-outdoors
+  :name "ThunderForest Outdoors"
+  :description "(API key required)"
+  :group "ThunderForest"
+  :url "https://%s.tile.thunderforest.com/outdoors/%z/%x/%y.png?apikey=%k")
+(osm-add-server 'thunderforest-landscape
+  :name "ThunderForest Landscape"
+  :description "(API key required)"
+  :group "ThunderForest"
+  :url "https://%s.tile.thunderforest.com/landscape/%z/%x/%y.png?apikey=%k")
+(osm-add-server 'thunderforest-cycle
+  :name "ThunderForest Cycle"
+  :description "(API key required)"
+  :group "ThunderForest"
+  :url "https://%s.tile.thunderforest.com/cycle/%z/%x/%y.png?apikey=%k")
+(osm-add-server 'thunderforest-transport
+  :name "ThunderForest Transport"
+  :description "(API key required)"
+  :group "ThunderForest"
+  :url "https://%s.tile.thunderforest.com/transport/%z/%x/%y.png?apikey=%k")
 #+end_src
