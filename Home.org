@@ -7,7 +7,7 @@ can be specified via the =%k= placeholder, which will be retrieved via
 =auth-source-search=.
 
 #+begin_src emacs-lisp
-(osm-add-server 'gmaps
+(osm-add-server 'google-maps
   :name "Google Maps Satellite"
   :description "(Non-free API)"
   :url "https://mt.google.com/vt/lyrs=s&x=%x&y=%y&z=%z"
