@@ -7,13 +7,30 @@ can be specified via the =%k= placeholder, which will be retrieved via
 =auth-source-search=.
 
 #+begin_src emacs-lisp
-(osm-add-server 'google-maps
-  :name "Google Maps Satellite"
-  :description "(Non-free API)"
-  :url "https://mt.google.com/vt/lyrs=s&x=%x&y=%y&z=%z"
-  :max-connections 16
-  :ext 'jpeg
-  :group "Google Maps")
+  (osm-add-server 'google-maps-hybrid
+    :name "Google Maps Hybrid"
+    :description "(Non-free API)"
+    :url "https://%s.google.com/vt/lyrs=y&x=%x&y=%y&z=%z"
+    :subdomains '("mt0" "mt1" "mt2" "mt3")
+    :max-connections 16
+    :ext 'jpeg
+    :group "Google Maps")
+  (osm-add-server 'google-maps-satellite
+    :name "Google Maps Satellite"
+    :description "(Non-free API)"
+    :url "https://%s.google.com/vt/lyrs=s&x=%x&y=%y&z=%z"
+    :subdomains '("mt0" "mt1" "mt2" "mt3")
+    :max-connections 16
+    :ext 'jpeg
+    :group "Google Maps")
+  (osm-add-server 'google-maps-terrain
+    :name "Google Maps Terrain"
+    :description "(Non-free API)"
+    :url "https://%s.google.com/vt/lyrs=p&x=%x&y=%y&z=%z"
+    :subdomains '("mt0" "mt1" "mt2" "mt3")
+    :ext 'jpeg
+    :group "Google Maps")
+
 (osm-add-server 'stadia-smooth-bright
   :name "Stadia Smooth Bright"
   :description "(API key required)"
@@ -26,6 +43,7 @@ can be specified via the =%k= placeholder, which will be retrieved via
   :max-connections 16
   :group "Stadia"
   :url "https://tiles-eu.stadiamaps.com/tiles/alidade_smooth_dark/%z/%x/%y.png?api_key=%k")
+
 (osm-add-server 'stamen-toner
   :name "Stamen Toner"
   :description "(API key required)"
@@ -44,6 +62,7 @@ can be specified via the =%k= placeholder, which will be retrieved via
   :max-connections 16
   :group "Stamen"
   :url "https://tiles-eu.stadiamaps.com/tiles/stamen_watercolor/%z/%x/%y.jpg?api_key=%k")
+
 (osm-add-server 'maptiler-satellite-raw
   :name "MapTiler Satellite Raw"
   :description "(API key required)"
@@ -98,6 +117,7 @@ can be specified via the =%k= placeholder, which will be retrieved via
   :max-connections 16
   :group "MapTiler"
   :url "https://api.maptiler.com/maps/hybrid/256/%z/%x/%y.jpg?key=%k")
+
 (osm-add-server 'thunderforest-outdoors
   :name "ThunderForest Outdoors"
   :description "(API key required)"
