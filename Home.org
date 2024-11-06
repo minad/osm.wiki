@@ -8,6 +8,14 @@ can be specified via the =%k= placeholder, which will be retrieved via
 
 #+begin_src emacs-lisp
 ;; Google Maps
+(osm-add-server 'google-maps-roads
+  :name "Google Maps Roads"
+  :description "(Non-free API)"
+  :url "https://%s.google.com/vt/lyrs=m&x=%x&y=%y&z=%z"
+  :subdomains '("mt0" "mt1" "mt2" "mt3")
+  :max-connections 16
+  :ext 'png
+  :group "Google Maps")
 (osm-add-server 'google-maps-hybrid
   :name "Google Maps Hybrid"
   :description "(Non-free API)"
