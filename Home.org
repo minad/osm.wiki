@@ -11,32 +11,28 @@ can be specified via the =%k= placeholder, which will be retrieved via
 (osm-add-server 'google-maps-roads
   :name "Google Maps Roads"
   :description "(Non-free API)"
-  :url "https://%s.google.com/vt/lyrs=m&x=%x&y=%y&z=%z"
-  :subdomains '("mt0" "mt1" "mt2" "mt3")
+  :url "https://mt0.google.com/vt/lyrs=m&x=%x&y=%y&z=%z"
   :max-connections 16
   :ext 'png
   :group "Google Maps")
 (osm-add-server 'google-maps-hybrid
   :name "Google Maps Hybrid"
   :description "(Non-free API)"
-  :url "https://%s.google.com/vt/lyrs=y&x=%x&y=%y&z=%z"
-  :subdomains '("mt0" "mt1" "mt2" "mt3")
+  :url "https://mt0.google.com/vt/lyrs=y&x=%x&y=%y&z=%z"
   :max-connections 16
   :ext 'jpeg
   :group "Google Maps")
 (osm-add-server 'google-maps-satellite
   :name "Google Maps Satellite"
   :description "(Non-free API)"
-  :url "https://%s.google.com/vt/lyrs=s&x=%x&y=%y&z=%z"
-  :subdomains '("mt0" "mt1" "mt2" "mt3")
+  :url "https://mt0.google.com/vt/lyrs=s&x=%x&y=%y&z=%z"
   :max-connections 16
   :ext 'jpeg
   :group "Google Maps")
 (osm-add-server 'google-maps-terrain
   :name "Google Maps Terrain"
   :description "(Non-free API)"
-  :url "https://%s.google.com/vt/lyrs=p&x=%x&y=%y&z=%z"
-  :subdomains '("mt0" "mt1" "mt2" "mt3")
+  :url "https://mt0.google.com/vt/lyrs=p&x=%x&y=%y&z=%z"
   :ext 'jpeg
   :group "Google Maps")
 
@@ -135,20 +131,20 @@ can be specified via the =%k= placeholder, which will be retrieved via
   :name "ThunderForest Outdoors"
   :description "(API key required)"
   :group "ThunderForest"
-  :url "https://%s.tile.thunderforest.com/outdoors/%z/%x/%y.png?apikey=%k")
+  :url "https://tile.thunderforest.com/outdoors/%z/%x/%y.png?apikey=%k")
 (osm-add-server 'thunderforest-landscape
   :name "ThunderForest Landscape"
   :description "(API key required)"
   :group "ThunderForest"
-  :url "https://%s.tile.thunderforest.com/landscape/%z/%x/%y.png?apikey=%k")
+  :url "https://tile.thunderforest.com/landscape/%z/%x/%y.png?apikey=%k")
 (osm-add-server 'thunderforest-cycle
   :name "ThunderForest Cycle"
   :description "(API key required)"
   :group "ThunderForest"
-  :url "https://%s.tile.thunderforest.com/cycle/%z/%x/%y.png?apikey=%k")
+  :url "https://tile.thunderforest.com/cycle/%z/%x/%y.png?apikey=%k")
 (osm-add-server 'thunderforest-transport
   :name "ThunderForest Transport"
   :description "(API key required)"
   :group "ThunderForest"
-  :url "https://%s.tile.thunderforest.com/transport/%z/%x/%y.png?apikey=%k")
+  :url "https://tile.thunderforest.com/transport/%z/%x/%y.png?apikey=%k")
 #+end_src
